@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Workshop Dashboard{% endblock %}
+
+{% block content %}
+{% url 'sales:index' as sales_url %}
+{% include "components/page_header.html" with title="Workshop Dashboard" subtitle="Simple overview of your wood stock, sales, and invoices." action_url=sales_url action_label="New Sale" action_icon="bi-plus-circle" %}
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        {% url 'products:index' as products_url %}
+        {% include "components/stat_card.html" with title="Stock Items" value=stats.total_products subtitle="Active timber & hardware" icon="bi-box-seam" icon_bg="bg-primary-subtle text-primary" link_url=products_url link_label="Manage stock" %}
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        {% include "components/stat_card.html" with title="Low Stock Alerts" value=stats.low_stock subtitle="Items needing reorder" icon="bi-exclamation-triangle" icon_bg="bg-danger-subtle text-danger" link_url=products_url link_label="Check items" %}
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        {% include "components/stat_card.html" with title="Today's Sales" value=stats.today_sales subtitle="Completed orders today" icon="bi-cash-stack" icon_bg="bg-success-subtle text-success" link_url=sales_url link_label="View sales" %}
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        {% url 'invoices:index' as invoices_url %}
+        {% include "components/stat_card.html" with title="Pending Invoices" value=stats.pending_invoices subtitle="Awaiting payment" icon="bi-receipt" icon_bg="bg-warning-subtle text-warning-emphasis" link_url=invoices_url link_label="View invoices" %}
+    </div>
+</div>
+
+<!-- Quick Actions for Shopkeepers -->
+<div class="cms-card p-3 p-md-4 mb-4">
+    <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Quick Actions</h2>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <a href="{% url 'sales:index' %}" class="quick-action-btn">
+                <i class="bi bi-cart-plus fs-3" style="color: var(--cms-primary);"></i>
+                <span>Record Sale</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{% url 'products:index' %}" class="quick-action-btn">
+                <i class="bi bi-plus-square fs-3" style="color: var(--cms-primary);"></i>
+                <span>Add Stock</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{% url 'invoices:index' %}" class="quick-action-btn">
+                <i class="bi bi-file-earmark-text fs-3" style="color: var(--cms-primary);"></i>
+                <span>Create Invoice</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{% url 'customers:index' %}" class="quick-action-btn">
+                <i class="bi bi-person-plus fs-3" style="color: var(--cms-primary);"></i>
+                <span>Add Customer</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Tables Preview -->
+<div class="row g-4">
+    <div class="col-12 col-xl-7">
+        {% include "components/table_card.html" with table_title="Recent Sales" table_subtitle="Ready for Sales module integration" search_id="recentSalesTable" search_placeholder="Filter sales..." headers=recent_sales_headers rows=recent_sales_rows empty_message="No sales recorded yet. Sales will appear here once the Sales module is connected." %}
+    </div>
+    <div class="col-12 col-xl-5">
+        {% include "components/table_card.html" with table_title="Low Stock Watchlist" table_subtitle="Ready for Products module integration" search_id="lowStockTable" search_placeholder="Filter stock..." headers=low_stock_headers rows=low_stock_rows empty_message="All stock levels look good." %}
+    </div>
+</div>
+{% endblock %}

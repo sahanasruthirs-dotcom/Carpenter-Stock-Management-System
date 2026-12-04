@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Invoices | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Invoices{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Invoices" subtitle="Generate, print, and manage customer bills and payments." %}
+{% include "components/table_card.html" with table_title="Invoice List" search_id="invoicesTable" search_placeholder="Search invoices..." headers=headers rows=rows empty_message="Invoices module placeholder — invoices will appear here." %}
+{% endblock %}

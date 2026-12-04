@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Customer Portal{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Welcome, "|add:user_profile.full_name subtitle="View your account details, orders, and billing updates." %}
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-lg-4">
+        {% include "components/stat_card.html" with title="Account Type" value="Customer" subtitle=request.user.email icon="bi-person-check" icon_bg="bg-primary-subtle text-primary" %}
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        {% include "components/stat_card.html" with title="Registered Phone" value=user_profile.phone_number subtitle="Contact number on file" icon="bi-telephone" icon_bg="bg-success-subtle text-success" %}
+    </div>
+    <div class="col-12 col-sm-12 col-lg-4">
+        {% url 'accounts:profile' as profile_url %}
+        {% include "components/stat_card.html" with title="My Orders" value="0" subtitle="Ready for Sales & Invoices integration" icon="bi-bag-check" icon_bg="bg-warning-subtle text-warning-emphasis" link_url=profile_url link_label="View my profile" %}
+    </div>
+</div>
+
+{% include "components/table_card.html" with table_title="My Recent Orders & Invoices" table_subtitle="Only your personal orders will appear here" search_id="customerOrdersTable" search_placeholder="Filter my orders..." headers=order_headers rows=order_rows empty_message="You have no orders yet. Your orders and invoices will appear here once placed." %}
+{% endblock %}

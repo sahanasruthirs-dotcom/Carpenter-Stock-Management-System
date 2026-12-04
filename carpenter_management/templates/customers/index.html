@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Customers | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Customers{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Customers" subtitle="Keep track of customer contacts and order history." %}
+{% include "components/table_card.html" with table_title="Customer List" search_id="customersTable" search_placeholder="Search customers..." headers=headers rows=rows empty_message="Customers module placeholder — customer records will appear here." %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Sales | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Sales{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Sales" subtitle="Create new customer sales and track daily workshop orders." %}
+{% include "components/table_card.html" with table_title="Sales Orders" search_id="salesTable" search_placeholder="Search sales..." headers=headers rows=rows empty_message="Sales module placeholder — sales transactions will appear here." %}
+{% endblock %}
