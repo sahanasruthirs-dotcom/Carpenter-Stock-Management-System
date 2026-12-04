@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Products &amp; Stock | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Products &amp; Stock{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Products & Stock" subtitle="Track timber, plywood, hardware, and finished furniture stock." %}
+{% include "components/table_card.html" with table_title="Inventory List" search_id="productsTable" search_placeholder="Search products..." headers=headers rows=rows empty_message="Products module placeholder — inventory items will appear here." %}
+{% endblock %}

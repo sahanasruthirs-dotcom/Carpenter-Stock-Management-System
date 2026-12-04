@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Employees | Carpenter Stock Management{% endblock %}
+{% block navbar_title %}Employees{% endblock %}
+
+{% block content %}
+{% include "components/page_header.html" with title="Employees" subtitle="Manage carpenters, helpers, roles, and attendance." %}
+{% include "components/table_card.html" with table_title="Staff Directory" search_id="employeesTable" search_placeholder="Search employees..." headers=headers rows=rows empty_message="Employees module placeholder — staff records will appear here." %}
+{% endblock %}
