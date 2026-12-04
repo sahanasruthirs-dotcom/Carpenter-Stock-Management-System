@@ -149,3 +149,6 @@ To avoid merge conflicts and broken UI/backend contracts, **coordinate with your
 - Never commit `.venv/`, `__pycache__/`, `*.pyc`, `db.sqlite3`, or `.env` files.
 - Always run `python manage.py check` and `python manage.py test` before opening a Pull Request.
 - Create feature branches per module (e.g., `feature/products-crud`, `feature/sales-ui`) instead of committing directly to `main`.
+
+
+
